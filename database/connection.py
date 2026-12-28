@@ -15,6 +15,7 @@ class Database:
                                             detect_types=sqlite3.PARSE_DECLTYPES | sqlite3.PARSE_COLNAMES
                                             )
         self.__c = self.__connection.cursor()
+        self.__c.execute("PRAGMA foreign_keys = 1")
         print("Database Connection Success")
 
     def __del__(self):
@@ -26,11 +27,11 @@ class Database:
             print(message)
             # print("Database Connection close exception")
 
-    def run_query(self, query):
+    def run_query(self, query, params=()):
         #  Only accept single query
         # print(query)
         try:
-            self.__c.execute(query)
+            self.__c.execute(query, params)
             self.__connection.commit()
         except sqlite3.Error as error:
             print("An error occurred", error)
@@ -45,10 +46,10 @@ class Database:
         self.run_query(query)
         self.__connection.commit()
 
-    def get_data(self, query):
+    def get_data(self, query, params=()):
         cur = self.__connection.cursor()
         try:
-            cur.execute(query)
+            cur.execute(query, params)
         except sqlite3.Error as error:
             print("An error occurred", error)
             print(query)
@@ -59,8 +60,8 @@ class Database:
     def get_last_row_id(self):
         return self.__c.lastrowid
 
-    def execute(self, query):
-        self.__c.execute(query)
+    def execute(self, query, params=()):
+        return self.__c.execute(query, params)
 
     def commit(self):
         self.__connection.commit()

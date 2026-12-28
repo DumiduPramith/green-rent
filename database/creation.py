@@ -64,7 +64,7 @@ class DatabaseCreate(Database):
         vehicleId INTEGER,
         mainImage TEXT,
         FOREIGN KEY (userId) REFERENCES user(userId) ON DELETE CASCADE,
-        FOREIGN KEY (vehicleId) REFERENCES vehicle(vehicleId),
+        FOREIGN KEY (vehicleId) REFERENCES vehicle(vehicleId) ON DELETE CASCADE,
         FOREIGN KEY (districtId) REFERENCES districts(districtId)
         )
         """
@@ -79,7 +79,7 @@ class DatabaseCreate(Database):
         startTime DATETIME NOT NULL,
         endTime DATETIME NOT NULL,
         advertiseId INTEGER NOT NULL,
-        FOREIGN KEY (advertiseId) REFERENCES advertisement(advertiseId)
+        FOREIGN KEY (advertiseId) REFERENCES advertisement(advertiseId) ON DELETE CASCADE
         )
         """
         self.create_table(sql)
@@ -90,7 +90,7 @@ class DatabaseCreate(Database):
         advertiseId INTEGER NOT NULL UNIQUE,
         clickCount INTEGER NOT NULL,
         spendTime INTEGER NOT NULL,
-        FOREIGN KEY (advertiseId) REFERENCES advertisement(advertiseId)
+        FOREIGN KEY (advertiseId) REFERENCES advertisement(advertiseId) ON DELETE CASCADE
         )
         """
         self.create_table(sql)
@@ -147,7 +147,7 @@ class DatabaseCreate(Database):
         noOfSeats INTEGER,
         engineCapacity INTEGER,
         brandId INTEGER NOT NULL,
-        FOREIGN KEY (brandId) REFERENCES vehicle(brandId)
+        FOREIGN KEY (brandId) REFERENCES brand(brandId)
         )
         """
         self.create_table(sql)
@@ -161,7 +161,7 @@ class DatabaseCreate(Database):
         bodyCoverage INTEGER NOT NULL,
         medicalCoverage INTEGER NOT NULL,
         vehicleId INTEGER NOT NULL,
-        FOREIGN KEY (vehicleId) REFERENCES vehicle(vehicleId)
+        FOREIGN KEY (vehicleId) REFERENCES vehicle(vehicleId) ON DELETE CASCADE
         )
         """
         self.create_table(sql)
@@ -171,6 +171,7 @@ class DatabaseCreate(Database):
         CREATE TABLE IF NOT EXISTS reservation(
         reservationId INTEGER PRIMARY KEY ,
         reservationTime DATETIME DEFAULT CURRENT_TIMESTAMP,
+        pickupDate DATETIME,
         returnDate DATETIME,
         isCancelled INTEGER default 0,
         cancellationDetails TEXT,
@@ -181,6 +182,10 @@ class DatabaseCreate(Database):
         )
         """
         self.create_table(sql)
+        # databases created before booking was added lack this column
+        columns = [row[1] for row in self.get_data("PRAGMA table_info(reservation)")]
+        if 'pickupDate' not in columns:
+            self.run_query("ALTER TABLE reservation ADD COLUMN pickupDate DATETIME")
 
     def __create_reservation_discount(self):
         sql = """

@@ -161,6 +161,9 @@ class MockData(Database):
                 self.rollback()
 
     def mock_run(self):
+        # seed once, otherwise deleted demo ads come back on every restart
+        if self.get_data("SELECT 1 FROM baseUser LIMIT 1"):
+            return
         self.__mock_user()
         self.__mock_car_advertisement()
         self.__mock_bike_advertisement()

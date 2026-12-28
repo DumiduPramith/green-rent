@@ -24,28 +24,6 @@ BIKE = [
     {
         "vehicle": {
             "type": "bike",
-            "transmissionMethod": "manual",
-            "engineCapacity": "150cc",
-            "brandId": 4
-        },
-        "advertisement": {
-            "title": "TVS Apache for Sale",
-            "rate": 200000,
-            "rateDuration": "monthly",
-            "description": "TVS Apache bike for sale. Good condition and runs smoothly. Recently serviced and all documents up to date. Suitable for both city and long-distance travel.\nNegotiable price. Contact for more details.",
-            "phone": 773456789,
-            "districtId": 12
-        },
-        "insurance": {
-            "insuranceType": "third",
-            "collisonCoverage": False,
-            "bodyCoverage": True,
-            "medicalCoverage": True
-        }
-    },
-    {
-        "vehicle": {
-            "type": "bike",
             "transmissionMethod": "auto",
             "engineCapacity": "650cc",
             "brandId": 10
