@@ -4,6 +4,7 @@ from database.mock_advertisement.mock_bike import BIKE
 from database.mock_advertisement.mock_lorry import LORRY
 import os
 
+# nobody knows this password: sign up for an account you can log in with
 USER = [{"role": 'user', "username": "demo", "mobile": "700000000", "address": "Colombo",
          "email": "demo@example.com", "password": "$2b$10$GUSubuSGlWRvFY2BK6/4TuZamMQ8stqAbYCM.2ZpY16A5xSrxsDgq"}]
 
