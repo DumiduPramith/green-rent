@@ -9,6 +9,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   styleUrls: ['./nav-btn-profile.component.scss'],
 })
 export class NavBtnProfileComponent {
+  isAdmin = !!localStorage.getItem('isAdmin');
+
   constructor(
     private logOutEventEmitter: LoginChangerService,
     private route: Router,

@@ -7,6 +7,7 @@ import { SignupComponent } from './signup/signup.component';
 import { SearchBarComponent } from './search/search-bar.component';
 import { FilterLocationComponent } from './filter-location/filter-location.component';
 import { BookNowComponent } from './book-now/book-now.component';
+import { BookingDialogComponent } from './book-now/booking-dialog/booking-dialog.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -20,6 +21,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
     SearchBarComponent,
     FilterLocationComponent,
     BookNowComponent,
+    BookingDialogComponent,
   ],
   imports: [
     CommonModule,

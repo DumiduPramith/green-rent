@@ -1,0 +1,53 @@
+<div class="d-flex justify-content-center">
+  <p class="h1 fw-bold">BOOKINGS</p>
+</div>
+<p *ngIf="bookings.length === 0" class="text-center">No bookings yet</p>
+<div class="table-responsive" *ngIf="bookings.length > 0">
+  <table class="table align-middle">
+    <thead>
+      <tr>
+        <th>Vehicle</th>
+        <th>Pickup</th>
+        <th>Return</th>
+        <th>Booked by</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let booking of bookings">
+        <td>
+          <a [routerLink]="['/ad', booking.adId]">{{ booking.title }}</a>
+        </td>
+        <td>{{ booking.pickupDate | date }}</td>
+        <td>{{ booking.returnDate | date }}</td>
+        <td>
+          {{
+            booking.isReceived
+              ? booking.renterName + " (" + booking.renterMobile + ")"
+              : "You"
+          }}
+        </td>
+        <td>
+          {{
+            booking.isCancelled
+              ? "Cancelled"
+              : booking.canCancel
+              ? "Booked"
+              : "Completed"
+          }}
+        </td>
+        <td>
+          <button
+            *ngIf="booking.canCancel"
+            mat-raised-button
+            color="warn"
+            (click)="cancel(booking)"
+          >
+            Cancel
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

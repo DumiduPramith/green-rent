@@ -41,8 +41,12 @@ export class LoginComponent {
       next: (response: any) => {
         if (response.success) {
           localStorage.setItem('isLoggedIn', 'true');
+          localStorage.setItem('token', response.token);
           localStorage.setItem('userId', response.user.userId);
           localStorage.setItem('username', response.user.userName);
+          if (response.user.isAdmin) {
+            localStorage.setItem('isAdmin', 'true');
+          }
           this.loginEventEmitter.sendEvent();
           this.openSnackBar('Login Success');
           this.onClose();

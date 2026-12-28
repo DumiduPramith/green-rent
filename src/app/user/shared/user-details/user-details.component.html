@@ -2,7 +2,13 @@
   <div class="col-sm-12 col-md-4 d-flex flex-column align-items-center">
     <img src="assets/pictures/propic.png" alt="profile picture" />
     <p class="h6">{{ userDetails.username | titlecase }}</p>
-    <button class="mt-2" mat-raised-button color="primary">MESSAGE</button>
+    <a
+      class="mt-2"
+      mat-raised-button
+      color="primary"
+      [href]="'mailto:' + userDetails.email"
+      >MESSAGE</a
+    >
   </div>
   <div class="d-flex col-sm-12 col-md-6">
     <ul class="list-unstyled cust-width">

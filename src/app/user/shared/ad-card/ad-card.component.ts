@@ -70,7 +70,7 @@ export class AdCardComponent {
     const dialogRef = this.dialog.open(DeleteConfirmationDialogComponent);
 
     dialogRef.afterClosed().subscribe((result) => {
-      if (result.event == 'confirm') {
+      if (result?.event == 'confirm') {
         this.delete_ad();
       }
     });
@@ -86,7 +86,7 @@ export class AdCardComponent {
       },
       error: (err: any) => {
         console.log(err);
-        this.openSnackBar('Not Deleted');
+        this.openSnackBar(err.error?.message ?? 'Not Deleted');
       },
       complete: () => {},
     });

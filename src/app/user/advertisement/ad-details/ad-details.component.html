@@ -6,7 +6,7 @@
     ><app-ad-date-time [date]="adDetails.createdAt"></app-ad-date-time>
   </p>
 
-  <p class="mb-4 mt-3" [innerHTML]="multilineText"></p>
+  <p class="mb-4 mt-3 description">{{ adDetails.description }}</p>
 
   <app-ad-price
     [rate]="adDetails.rate"
@@ -22,7 +22,7 @@
       </div>
     </div>
     <div class="col-6 d-flex align-items-center">
-      <app-book-now></app-book-now>
+      <app-book-now [adId]="adDetails.adId"></app-book-now>
     </div>
   </div>
 </div>

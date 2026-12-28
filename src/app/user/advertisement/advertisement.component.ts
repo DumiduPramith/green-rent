@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { AdDetailsInterface } from './interfaces/adHttp.interface';
 import { FetchAdDetailsService } from './services/fetch-ad-details.service';
@@ -28,7 +28,8 @@ export class AdvertisementComponent {
   adImages: string[] = [];
   constructor(
     private activatedRoute: ActivatedRoute,
-    private fetchAdDetails: FetchAdDetailsService
+    private fetchAdDetails: FetchAdDetailsService,
+    private router: Router
   ) {
     this.activatedRoute.params.subscribe((param) => {
       this.adId = param['id'];
@@ -44,7 +45,9 @@ export class AdvertisementComponent {
           const { images, ...newData } = data;
           this.adDetails = newData;
         },
-        error: (err) => {},
+        error: () => {
+          this.router.navigate(['notfound']);
+        },
         complete: () => {},
       });
   }

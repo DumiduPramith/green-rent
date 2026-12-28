@@ -33,6 +33,10 @@ export class ProfileComponent {
     private adcardRefreshEvent: AdcardSectionRefreshService
   ) {}
 
+  get isOwnProfile() {
+    return localStorage.getItem('userId') === String(this.id);
+  }
+
   ngOnInit() {
     this.activatedRoute.params.subscribe((param) => {
       this.id = param['id'];
@@ -52,7 +56,9 @@ export class ProfileComponent {
         next: (response) => {
           this.adlist = response;
         },
-        error: (err) => {},
+        error: (err) => {
+          this.adlist = [];
+        },
         complete: () => {},
       });
   }

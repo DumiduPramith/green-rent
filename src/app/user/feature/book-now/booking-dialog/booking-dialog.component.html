@@ -1,0 +1,34 @@
+<div class="login-page d-inline-block" mat-dialog-content>
+  <p class="h2 fw-bold me-4">Book Now</p>
+  <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+    <div class="input-field">
+      <label class="fw-bold set-margin" for="pickupDate">Pickup Date</label>
+      <input
+        type="date"
+        id="pickupDate"
+        formControlName="pickupDate"
+        [min]="today"
+        required
+      />
+    </div>
+    <div class="input-field">
+      <label class="fw-bold set-margin" for="returnDate">Return Date</label>
+      <input
+        type="date"
+        id="returnDate"
+        formControlName="returnDate"
+        [min]="bookingForm.value.pickupDate || today"
+        required
+      />
+    </div>
+    <mat-error *ngIf="error" role="alert">{{ error }}</mat-error>
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      [disabled]="bookingForm.invalid || isSending"
+    >
+      BOOK
+    </button>
+  </form>
+</div>

@@ -1,0 +1,71 @@
+<app-navbar></app-navbar>
+<div class="container mt-5">
+  <p class="h1 fw-bold">Advertisements</p>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Owner</th>
+          <th>Rate</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ad of ads">
+          <td>{{ ad.title }}</td>
+          <td>{{ ad.username }}</td>
+          <td>LKR {{ ad.rate }}/{{ ad.duration }}</td>
+          <td>{{ ad.status === 1 ? "Visible" : "Hidden" }}</td>
+          <td class="text-end text-nowrap">
+            <button
+              mat-raised-button
+              color="primary"
+              class="me-2"
+              (click)="toggleAd(ad)"
+            >
+              {{ ad.status === 1 ? "Hide" : "Show" }}
+            </button>
+            <button mat-raised-button color="warn" (click)="deleteAd(ad)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="h1 fw-bold mt-5">Users</p>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.mobile }}</td>
+          <td>{{ user.isActive ? "Active" : "Disabled" }}</td>
+          <td class="text-end">
+            <button
+              *ngIf="user.userId !== ownId"
+              mat-raised-button
+              [color]="user.isActive ? 'warn' : 'primary'"
+              (click)="toggleUser(user)"
+            >
+              {{ user.isActive ? "Disable" : "Enable" }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

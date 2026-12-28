@@ -109,10 +109,13 @@ export class PostAdComponent {
             console.log('Success');
             this.openSnackBar('Post Ad Success');
             this.route.navigate(['/profile', localStorage.getItem('userId')]);
+          } else {
+            this.openSnackBar(response.message);
           }
         },
         error: (err) => {
           console.error('Error occurred:', err);
+          this.openSnackBar(err.error?.message ?? 'Post Ad Failed');
         },
         complete: () => {},
       });
